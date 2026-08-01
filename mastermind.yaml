@@ -2,11 +2,18 @@
 # Revise antes de mergear: o grafo de impacto do orquestrador depende disto estar certo.
 # Schema: https://github.com/revops-branddi/mastermind/blob/main/registry/manifest-schema.ts
 #
-# Sem app na Vercel — merge aqui não dispara deploy.
+# ATENÇÃO — este projeto NÃO está na Vercel: ele deploya no Railway
+# (`railway.json` + `Procfile`, builder NIXPACKS, start `node src/server.js`).
+# Merge aqui DISPARA deploy — a ausência de app Vercel não significa que
+# nada acontece. O inventário do Mastermind ainda não enxerga o Railway.
 
 project: branddi-atendimento-v2
 owner: dt
 tier: satellite
+
+external_deploys:
+  - platform: railway
+    trigger: push em main
 
 produces:
   - contract: atendimento.ticket.v1
