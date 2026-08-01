@@ -1,0 +1,44 @@
+# Manifest do Mastermind — gerado por análise do código em 01/08/2026.
+# Revise antes de mergear: o grafo de impacto do orquestrador depende disto estar certo.
+# Schema: https://github.com/revops-branddi/mastermind/blob/main/registry/manifest-schema.ts
+#
+# Sem app na Vercel — merge aqui não dispara deploy.
+
+project: branddi-atendimento-v2
+owner: dt
+tier: satellite
+
+produces:
+  - contract: atendimento.ticket.v1
+    kind: rest
+    location: /api
+    description: API de atendimento multicanal.
+
+consumes:
+  - contract: messaging.multichannel.v1
+    from: external/unipile
+    critical: true
+  - contract: deal.v1
+    from: external/pipedrive
+    critical: true
+
+shared_rules: []
+
+env_required:
+  - SUPABASE_URL
+  - SUPABASE_KEY
+  - JWT_SECRET
+  - PIPEDRIVE_API_TOKEN
+  - PIPEDRIVE_DOMAIN
+  - UNIPILE_API_KEY
+  - UNIPILE_DSN
+  - UNIPILE_ACCOUNT_ID
+  - FRONTEND_URL
+
+autonomy:
+  dev: auto
+  prod: approval_required
+  migrations: approval_required
+  secrets: approval_required
+
+protected_paths: []
